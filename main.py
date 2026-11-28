@@ -111,7 +111,7 @@ class BrodyagaBot(commands.Bot):
             self._diagnostic_task = asyncio.create_task(watch_event_loop(), name="discord-loop-diagnostics")
 
 
-bot = BrodyagaBot(command_prefix="!", intents=intents)
+bot = BrodyagaBot(command_prefix="!", intents=intents, help_command=None)
 
 # Хранилище состояний для многошагового процесса сообщения
 # user_id -> {"step": int, "server": str, "location_base": str, "timestamp": float}
@@ -1988,10 +1988,9 @@ async def on_command_error(ctx, error):
          action=ctx.command.qualified_name if ctx.command else "unknown_command",
          outcome="error", error_type=type(error).__name__)
     if isinstance(error, commands.CommandNotFound):
-        await send_main_menu_from_command(ctx)
-    else:
-        print(f"Ошибка: {error}")
-        await ctx.send(f"Произошла ошибка: {str(error)}")
+        return
+    print(f"Ошибка: {error}")
+    await ctx.send(f"Произошла ошибка: {str(error)}")
 
 
 async def send_main_menu_from_command(ctx):
